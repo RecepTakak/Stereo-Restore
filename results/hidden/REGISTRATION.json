@@ -1,0 +1,61 @@
+{
+  "purpose": "Single hidden evaluation: Middlebury 2021 (m2021 matched settings, cross exposure pairs) and Princeton scenes 3-4 (all 10 shots). Approved by the user on 15 Dec 2026 after the field15b freeze.",
+  "registered_utc": "2026-12-15T17:28:06+00:00",
+  "python": "3.13.15",
+  "numpy": "2.2.6",
+  "opencv": "4.13.0",
+  "plugins": {
+    "dec13": {
+      "folder": "results/work/field/dec13",
+      "freeze_record": "results/unified/freeze.json",
+      "freeze_record_sha256": "eaf0ca8dd5ab2246fa4958d43122025a1da966203f6511b57680f403eef39d30",
+      "files": {
+        "methods/artifacts.py": "b814aa7366c95314482c5ec682265b9f6760bbc13239dcb78b4850ea7a223ab5",
+        "methods/core.py": "7348b49b9ab21be2747e5351bd6b439610b2f23206d11ce3318aab0898de1427",
+        "methods/cross_view.py": "c883f836d3de883cbab4251134786f6d1a60375ba352fb84eacb633df5b9ca4c",
+        "methods/optics.py": "7811071234dfa06dcd84448982fdd94f260b35dce5599f2faf4d8cfdbb990993",
+        "methods/sensor.py": "5dbe97bfde57888b09efe054e491dabbf76d3199d42ada9124caa20bd8aca9d5",
+        "weather_eval.py": "3220858fa0ceb0aea454ed2cb1b45ecafda91db48006022765fec1fc7a8e116c",
+        "weather_cases.py": "bbd123a1bbd7fa80eb9946ca24274552f9a7aa036c0e5f30d80526b6e5b6312a"
+      }
+    },
+    "field14": {
+      "folder": "results/work/field14",
+      "freeze_record": "results/work/field/freeze/freeze.json",
+      "freeze_record_sha256": "ec3657d42c5870d4bca4c046d33b9a2876fd44617230e05a6aadcbdbbffaf4de",
+      "files": {
+        "methods/artifacts.py": "05758960aeae8acaa3ac4a4bfeff6e77a4282a4e645a20041f66ba68f552eaf8",
+        "methods/core.py": "638d5f5b5ab63b24a31d4b237475ad94e788f79edd003f29b3dd8631a72d1fe0",
+        "methods/cross_view.py": "7db69d33e6a5fb537c717df4a665bee4945f80d0b34038d2f478e2e34f8342d3",
+        "methods/optics.py": "7a17a00f96fb090004f08a854a74036e308dbd56c25878c6c71686bc4704e166",
+        "methods/sensor.py": "47fd9dd200fe4d13b3a0f0cc728a386f92f6c85ce5ef4a35dc8d664ba2ad5f0b",
+        "weather_eval.py": "38e893c0c22093cb31b8b22965d58f010e3bbeb115fcab5fdf5bc709e63ac064",
+        "weather_cases.py": "bbd123a1bbd7fa80eb9946ca24274552f9a7aa036c0e5f30d80526b6e5b6312a"
+      }
+    },
+    "field15b": {
+      "folder": "results/work/field15b",
+      "freeze_record": "results/work/field/freeze15b/freeze.json",
+      "freeze_record_sha256": "da52193ec988b84c233f879a5ab21d9d5dd0faf36c43d665b734e65b4c84ed47",
+      "files": {
+        "methods/artifacts.py": "65ef8b79dda5037154993260754c9171ac0c43d48ee35a7b21306cc9009c3d03",
+        "methods/core.py": "638d5f5b5ab63b24a31d4b237475ad94e788f79edd003f29b3dd8631a72d1fe0",
+        "methods/cross_view.py": "7db69d33e6a5fb537c717df4a665bee4945f80d0b34038d2f478e2e34f8342d3",
+        "methods/optics.py": "7a17a00f96fb090004f08a854a74036e308dbd56c25878c6c71686bc4704e166",
+        "methods/sensor.py": "47fd9dd200fe4d13b3a0f0cc728a386f92f6c85ce5ef4a35dc8d664ba2ad5f0b",
+        "weather_eval.py": "38e893c0c22093cb31b8b22965d58f010e3bbeb115fcab5fdf5bc709e63ac064",
+        "weather_cases.py": "bbd123a1bbd7fa80eb9946ca24274552f9a7aa036c0e5f30d80526b6e5b6312a"
+      }
+    }
+  },
+  "code": {
+    "results/work/field/capture_eval.py": "ef26e7aadb9c12aa96889e52bd903c5ca42a46acdceea4a2f1af7cd60f172a5d",
+    "results/work/princeton/princeton_eval.py": "375a44c1581a147f56b3649084e7739f5104f20769af40b420eda95a30ea344d",
+    "results/work/princeton/extract.py": "bf3cccec2c7de7ec44ace5fc16b09d7063ca43c24d4113b05d5e73c78d48c7d0",
+    "results/work/princeton/split.json": "6982c079ee29f676363682f70cfb764234fd1cd2e011211af489a3245403cf3b",
+    "results/work/field/PROTOCOL.md": "6d25467c49ba12b421c4f2e1031f8479b5be04e62413cb0ad6c20fe0d86fa0eb",
+    "results/work/hidden/run_hidden.ps1": "f3860dafdf572d72528664f5952ba8b8faf174c488ab4cb2eb68b0218affbd0a"
+  },
+  "princeton_zip_sha256": "79872e0f31f3de78b191b92d26cbb47021d31dd8876ea90f9cba65b0be045d99",
+  "not_run": "PROTOCOL secondary test (48 synthetic conditions on the 24 default 2021 pairs): no frozen code implements it."
+}
