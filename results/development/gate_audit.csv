@@ -1,0 +1,11 @@
+suite,scene,frame,kind,level,views,detail_ratio,drop,uncertainty,decision,edits
+water,test/000,000_007,one_wet_camera,,left,0.5776098634647379,,,detail,0
+water,test/000,000_007,one_wet_camera,,right,0.749005254526975,,,detail,0
+water,test/000,000_008,one_wet_camera,,left,1.2905244063978911,2.0,3.133073478104608,reverse,0
+water,test/000,000_008,one_wet_camera,,right,0.5632737844204883,,,detail,0
+water,val/000,000_006,one_wet_camera,,left,0.6540537983941157,,,detail,79696
+water,val/000,000_007,one_wet_camera,,left,0.8258644652381211,,,detail,59464
+eth3d,electro_3s,,flare,0.85,right,0.5467872935214195,,,detail,0
+princeton,scene2,night/0,one_bad,rain55,right,1.4820676989225658,1.0,0.4723954291370878,reverse,0
+princeton,scene2,day/7,captured,rain55,both,0.41027064972617766,,,detail,0
+princeton,scene1,day/8,captured,rain15,both,0.9846487509691918,,,detail,0
