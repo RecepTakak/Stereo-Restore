@@ -1,4 +1,4 @@
-"""Run field15b on a rectified stereo pair with identical SGBM settings before and after."""
+"""Run MGSR on a rectified stereo pair with identical SGBM settings before and after."""
 import argparse
 from pathlib import Path
 

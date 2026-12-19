@@ -1,0 +1,18 @@
+{
+  "dataset": "Princeton Pixel-Accurate Depth Benchmark (Gruber et al., 3DV 2019)",
+  "rule": "Split by physical scene, about 70/30, at least 2 scenes hidden, drawn with the project seed before any image is opened.",
+  "seed": 19631,
+  "numpy": "2.2.6",
+  "method": "numpy.random.default_rng(seed).choice(scenes, 2, replace=False)",
+  "tune": [
+    "scene1",
+    "scene2"
+  ],
+  "hidden": [
+    "scene3",
+    "scene4"
+  ],
+  "hidden_covers": "every daytime, weather and shot of the hidden scenes, and their ground-truth depth",
+  "drawn_utc": "2026-12-14T17:35:46+00:00",
+  "state_at_draw": "The zip was still downloading. No image or depth file had been extracted or opened."
+}

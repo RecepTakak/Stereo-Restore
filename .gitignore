@@ -1,4 +1,13 @@
+# Python
 .venv/
 __pycache__/
-data/
-results/
+*.pyc
+
+# Datasets: keep only the download guide
+data/*
+!data/README.md
+
+# New runs and unfinished outputs
+results/new/
+out/
+*.partial

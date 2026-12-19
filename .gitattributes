@@ -1,0 +1,7 @@
+# Files with recorded hashes: never convert line endings, so provenance/check.py passes on every platform.
+methods/** -text
+run.py -text
+requirements.txt -text
+eval/split.json -text
+provenance/** -text
+results/** -text
