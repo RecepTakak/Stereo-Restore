@@ -1,0 +1,56 @@
+{
+  "archive_file": "Stereo-Restore-main.zip",
+  "archive_sha256": "538397ffbe3b98045d22220f9dcbfe6b924c50a34c3bcbd205848c8069208d6f",
+  "baseline_verified_metrics": [
+    "bad2",
+    "coverage",
+    "mae",
+    "pixels",
+    "bad1"
+  ],
+  "absolute_tolerance_exclusive": 1e-05,
+  "eth_physical_scenes": 27,
+  "candidate_method_count_per_trial": 15,
+  "locally_evaluated_trials": 635,
+  "eth_conditions_per_scene": {
+    "delivery_area_1l": 22,
+    "delivery_area_1s": 22,
+    "delivery_area_2l": 22,
+    "delivery_area_2s": 22,
+    "delivery_area_3l": 22,
+    "delivery_area_3s": 22,
+    "electro_1l": 22,
+    "electro_1s": 22,
+    "electro_2l": 22,
+    "electro_2s": 22,
+    "electro_3l": 22,
+    "electro_3s": 22,
+    "facade_1s": 22,
+    "forest_1s": 22,
+    "forest_2s": 22,
+    "playground_1l": 22,
+    "playground_1s": 22,
+    "playground_2l": 22,
+    "playground_2s": 22,
+    "playground_3l": 22,
+    "playground_3s": 22,
+    "terrace_1s": 22,
+    "terrace_2s": 22,
+    "terrains_1l": 22,
+    "terrains_1s": 22,
+    "terrains_2l": 22,
+    "terrains_2s": 22
+  },
+  "local_trial_counts_by_scope": {
+    "local_control": 14,
+    "recep_archived_match": 621
+  },
+  "eth_trial_counts_by_runtime": {
+    "numpy=2.2.6, opencv=4.13.0": 108,
+    "numpy=2.5.1, opencv=5.0.0": 486
+  },
+  "archive_mgsr_rows": 594,
+  "rate": "Bad2_pct, arithmetic mean of per-trial percentages over all finite reference pixels",
+  "local_original_color_mgsr_checks_passed": 227,
+  "local_original_color_mgsr_checks_total": 594
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGSR</title>
+<style>
+:root{font-family:system-ui,"Segoe UI",sans-serif;color:#183533;background:#f3f4ee;font-synthesis:none}
+*{box-sizing:border-box} body{margin:0} main,header>div,footer>div{width:min(1320px,94vw);margin:auto}
+header{background:#173739;color:#fff} header>div{padding:17px 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 21px}h1{font-size:clamp(20px,2.1vw,31px);margin:0;letter-spacing:-.025em}header p{margin:0;color:#c5ded1;font-size:14px}
+main{padding:19px 0 8px}.nav,.tools,.switches,.labels,.metrics,.figures,.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nav{border-bottom:1px solid #b8c7be;padding-bottom:11px}.tools{justify-content:space-between;margin:13px 0 10px}.switches{gap:3px}
+button{font:inherit;font-size:14px;font-weight:600;color:#234a47;background:transparent;border:1px solid #a3b7af;border-radius:5px;cursor:pointer;padding:6px 11px}
+button:hover{background:#dcece3}button.on{background:#09685e;color:white;border-color:#09685e}
+button:focus-visible,a:focus-visible{outline:3px solid #d18c21;outline-offset:2px} h2{font-size:clamp(23px,2.4vw,35px);line-height:1.05;margin:14px 0 7px;font-weight:680;letter-spacing:-.025em}
+#scene{font-family:ui-monospace,monospace;color:#49655c;font-size:13px;margin-left:auto}
+p{line-height:1.4}.condition{margin:3px 0;font-size:16px}.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}figure{margin:0;min-width:0}
+figcaption{font-weight:650;margin-bottom:6px;font-size:15px}.frame{background:#101c1e;overflow:hidden;border-radius:5px;line-height:0}
+.frame img{display:block;width:100%;height:auto}.metrics{gap:4px 15px;margin:9px 0}.metric{font-size:14px}.metric strong{font-variant-numeric:tabular-nums;font-size:17px}
+.gain{font-size:16px;font-weight:bold;color:#066156}.loss{color:#90401e}.legend{font-size:13px;min-height:24px;gap:4px 14px;margin:8px 0}
+.legend i{width:11px;height:11px;display:inline-block;margin-right:5px;border:1px solid #75857d;vertical-align:-1px}.scale{display:inline-block;width:93px;height:8px;border-radius:2px;background:linear-gradient(to right,#30123b,#4567e8,#20b3dd,#82d34b,#f5bd36,#e54c13,#7a0403)}
+.hint{color:#32554a;font-size:15px;margin:8px 0 14px}.caption{font-size:13px;color:#415d55;margin:6px 0}
+details{margin:9px 0;border-top:1px solid #b8c7be;padding-top:10px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin:7px 0}footer{margin-top:14px;background:#e8ede5}footer>div{padding:9px 0;font-size:12px;color:#456155}a{color:#006358}
+@media(max-width:720px){.figures{grid-template-columns:1fr;gap:10px}#scene{width:100%}header>div{padding:10px 0}main{padding-top:9px}.tools{gap:8px}}
+.results{margin-top:12px;padding:10px 14px;border-left:3px solid #09685e;background:#e8eee7}.results .metrics{gap:7px 22px;margin:0}.results p{font-size:14px;margin:6px 0 0}.results #interpretation{font-weight:550}.metric strong{margin-left:4px}
+</style>
+</head>
+<body>
+<header><div><h1>MGSR</h1></div></header>
+<main>
+<nav class="nav" id="examples" aria-label="Select a stereo pair"></nav>
+<h2 id="title"></h2>
+<p class="condition" id="condition"></p>
+<div class="tools">
+  <div class="switches" id="modes" role="group" aria-label="View"></div>
+  <div class="switches" id="cameras" role="group" aria-label="Camera"></div>
+  <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
+</div>
+<div class="figures">
+  <figure><figcaption id="l1"></figcaption><div class="frame"><img id="i1" alt=""></div></figure>
+  <figure><figcaption id="l2"></figcaption><div class="frame"><img id="i2" alt=""></div></figure>
+</div>
+<div class="legend" id="legend"></div>
+<section class="results" aria-label="Disparity error for this pair" aria-live="polite">
+  <div class="metrics">
+    <span class="metric">Bad-2 before <strong id="raw"></strong></span>
+    <span class="metric">Bad-2 after MGSR <strong id="rest"></strong></span>
+    <span class="metric">Absolute change <strong class="gain" id="gain"></strong></span>
+    <span class="metric">Relative change <strong class="gain" id="relative"></strong></span>
+  </div>
+  <p class="definition"><strong>Bad-2</strong> is the percentage of pixels with known reference disparity for which SGBM gives no estimate or misses the reference by more than 2 pixels. Lower is better.</p>
+  <p id="interpretation"></p>
+</section>
+<p class="hint" id="hint"></p>
+<details id="detail"><summary>How the comparison works</summary>
+<p>Both runs use the same grayscale SGBM matcher, the same 128-pixel disparity search range and the same labelled pixels in the left image. Only the input images change. The reference disparity is used for scoring and display.</p>
+<p>The absolute change is the difference between the two error rates, in percentage points. The relative change divides that difference by the error rate before restoration. Both are calculated before rounding.</p>
+<p id="metrics-more"></p><p id="version"></p>
+<p>These three examples were selected from 594 trials with controlled degradations on real ETH3D images. Data from <a href="https://www.eth3d.net/" rel="noreferrer">ETH3D, Schöps et al. (CVPR 2017)</a>. Images and derivatives are available under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA 4.0</a>. <a id="repo" href="https://github.com/RecepTakak/Stereo-Restore" rel="noreferrer">MGSR source code</a>.</p>
+</details>
+</main>
+<footer><div>Use the left and right arrow keys to switch between examples. Select Zoom in to inspect the same area in both panels.</div></footer>
+<script id="results" type="application/json">__MGSR_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("results").textContent);
+const $ = id => document.getElementById(id);
+const number = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const integer = new Intl.NumberFormat("en-US");
+const percent = value => number.format(value) + "%";
+let entry = 0, camera = 0, mode = 0, zoom = false;
+
+function buttons(parent, labels, active, onPick) {
+  $(parent).replaceChildren(...labels.map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.classList.toggle("on", index === active);
+    button.setAttribute("aria-pressed", String(index === active));
+    button.onclick = () => onPick(index);
+    return button;
+  }));
+}
+
+function choose(index) {
+  entry = index;
+  camera = data.examples[index].side;
+  mode = 0;
+  zoom = false;
+  render();
+}
+
+function image(id, url, label, center) {
+  const element = $(id);
+  element.src = url;
+  element.alt = label;
+  element.style.transformOrigin = center[0] * 100 + "% " + center[1] * 100 + "%";
+  element.style.transform = zoom ? "scale(2.5)" : "none";
+}
+
+function showMetrics(example) {
+  const before = example.raw.bad2;
+  const after = example.restored.bad2;
+  const difference = after - before;
+  const direction = difference > 0 ? "increase" : "decrease";
+  const count = example.raw.pixels;
+  const errorsBefore = Math.round(count * before / 100);
+  const errorsAfter = Math.round(count * after / 100);
+  const net = example.fixed - example.lost;
+
+  $("raw").textContent = percent(before);
+  $("rest").textContent = percent(after);
+  $("gain").textContent = difference === 0 ? "No change" : number.format(Math.abs(difference)) + " percentage points " + (difference > 0 ? "higher" : "lower");
+  $("relative").textContent = before === 0 ? "Undefined (zero baseline)" :
+    difference === 0 ? "0.00%" : percent(100 * Math.abs(difference) / before) + " " + direction;
+  for (const id of ["gain", "relative"]) $(id).classList.toggle("loss", difference > 0);
+
+  const netText = net === 0 ? "The total error count stayed the same." :
+    "That is " + integer.format(Math.abs(net)) + (net > 0 ? " fewer" : " more") + " errors overall.";
+  $("interpretation").textContent = "Of the same " + integer.format(count) +
+    " labelled pixels, " + integer.format(errorsBefore) + " were counted as errors before restoration and " +
+    integer.format(errorsAfter) + " after. " + netText;
+  $("metrics-more").textContent = "Coverage is the share of labelled pixels with a valid estimate. It changed from " +
+    percent(example.raw.coverage) + " to " + percent(example.restored.coverage) + ". " +
+    integer.format(example.fixed) + " pixels became correct and " + integer.format(example.lost) + " became incorrect.";
+}
+
+function render() {
+  const c = data.examples[entry];
+  buttons("examples", data.examples.map((v, i) => (i + 1) + ". " + v.title), entry, choose);
+  const scene = document.createElement("span");
+  scene.id = "scene";
+  scene.textContent = "ETH3D · " + c.scene + " · " + c.width + " × " + c.height + " px";
+  $("examples").append(scene);
+  buttons("modes", ["Camera images", "Disparity", "Pixel changes"], mode, i => { mode = i; render(); });
+  buttons("cameras", ["Left camera", "Right camera"], camera, i => { camera = i; render(); });
+  $("cameras").style.display = mode === 0 ? "flex" : "none";
+  $("zoom").classList.toggle("on", zoom);
+  $("zoom").setAttribute("aria-pressed", String(zoom));
+  $("zoom").textContent = zoom ? "Zoom out" : "Zoom in";
+  $("title").textContent = c.title;
+  $("condition").textContent = c.condition;
+
+  let pair, titles;
+  if (mode === 0) {
+    pair = c.photos[camera];
+    const side = camera === 0 ? "Left" : "Right";
+    titles = [side + " camera before restoration", side + " camera after MGSR"];
+    $("legend").textContent = "Both panels show the same region of the selected camera.";
+    $("hint").textContent = c.focus;
+  } else if (mode === 1) {
+    pair = c.disparities.slice(0, 2);
+    titles = ["SGBM on the input pair", "SGBM after MGSR"];
+    $("legend").innerHTML = "<span>Disparity (px)</span><span>0</span><span class='scale'></span><span>" +
+      c.vmax + " or more</span><span><i style='background:#000'></i>No estimate</span>";
+    $("hint").textContent = "Both maps use the same colour scale. Look for gaps and breaks along continuous surfaces.";
+  } else {
+    pair = [c.disparities[2], c.changes];
+    titles = ["Reference disparity in the left view", "Pixel changes after MGSR"];
+    const labels = [["#38b1d8","Newly correct"],["#f07436","Newly incorrect"],["#b8c6c7","Correct in both"],
+                    ["#323740","Incorrect in both"],["#000","No reference"]];
+    $("legend").innerHTML = "<span>Left panel: 0–" + c.vmax + " px. Black marks unlabelled pixels.</span>" +
+      labels.map(([color,label]) => "<span><i style='background:" + color + "'></i>" + label + "</span>").join("");
+    $("hint").textContent = integer.format(c.fixed) + " pixels became correct and " +
+      integer.format(c.lost) + " became incorrect under the 2-pixel tolerance.";
+  }
+  $("l1").textContent = titles[0];
+  $("l2").textContent = titles[1];
+  image("i1", pair[0], titles[0], c.center);
+  image("i2", pair[1], titles[1], c.center);
+  showMetrics(c);
+  $("version").textContent = "MGSR revision " + data.commit.slice(0,9) + " · OpenCV " + data.opencv + " · NumPy " + data.numpy + ".";
+  $("repo").href = "https://github.com/RecepTakak/Stereo-Restore/tree/" + data.commit;
+}
+$("zoom").onclick = () => { zoom = !zoom; render(); };
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    const count = data.examples.length;
+    choose((entry + (event.key === "ArrowLeft" ? -1 : 1) + count) % count);
+  }
+});
+choose(0);
+</script>
+</body>
+</html>

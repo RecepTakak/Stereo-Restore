@@ -1,0 +1,60 @@
+{
+  "datasets": {
+    "middlebury2014": [
+      "Motorcycle",
+      "Pipes",
+      "Teddy"
+    ],
+    "middlebury2021": [
+      "bandsaw1",
+      "octogons1",
+      "traproom2"
+    ],
+    "eth3d": [
+      "delivery_area_3l",
+      "playground_1l",
+      "terrains_2l"
+    ],
+    "kitti2012": [
+      "000064",
+      "000095",
+      "000143"
+    ],
+    "kitti2015": [
+      "000022",
+      "000105",
+      "000155"
+    ]
+  },
+  "conditions": [
+    "clean"
+  ],
+  "working_max_width": 384,
+  "thresholds_in_source_pixels": {
+    "middlebury2014": 2,
+    "middlebury2021": 2,
+    "eth3d": 1,
+    "kitti2012": 3,
+    "kitti2015": 3
+  },
+  "methods": [
+    "exposure_blur",
+    "exposure",
+    "transfer_1",
+    "transfer_2",
+    "transfer_3"
+  ],
+  "rounds": 3,
+  "profile": "final",
+  "seed": 19631,
+  "cv2": "5.0.0",
+  "numpy": "2.5.1",
+  "code_sha256": {
+    "run_benchmark.py": "f5ff242d92152f070eede7b778cb9b5e047c687d8af33a7f1afadc7c1f65ef8d",
+    "stereo_data.py": "87e0cb1c4c9aada9dd5797a91f4b6f4261f0918fd8d379c17176bc3c2ee1cd1c",
+    "stereo_methods.py": "76f01e2cff20127f0f8d616216f6bc94e262fa47f91a959aff6bd44ccfcc1656"
+  },
+  "pairs_csv_rows": 75,
+  "selection": "sorted strata; seeded choice per stratum",
+  "scoring": "finite positive GT below 5000; missing prediction is a bad pixel; gap strictly greater than threshold"
+}

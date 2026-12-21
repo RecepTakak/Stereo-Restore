@@ -1,0 +1,12 @@
+﻿dataset,archive_path,archived_trials,local_trials,raw_signature_matches,note
+ETH3D etiketli,results/development/eth3d.csv,594,594,594,Tam çözünürlük; özgün 22 koşul/sahne; renkli başlangıcın beş ölçüsü yeniden hesaplandı.
+Middlebury 2021 aynı ayar,results/hidden/m2021_field15b.csv,355,24,24,Varsayılan çekimlerin arşiv satırları sayısal imzayla belirlendi.
+Middlebury 2014 perfect,results/development/m2014.csv,69,3,3,Üç standart perfect çekim; farklı ışık ve pozlama dosyaları yok.
+Middlebury 2021 çapraz pozlama,results/hidden/cross_field15b.csv,344,0,0,Ham çoklu ambient çekimleri mevcut değil.
+Middlebury 2005/06,results/development/m0506.csv,459,0,0,Çekimler yerel kaynaklarda bulunamadı.
+Princeton,results/hidden/princeton_field15b.csv,2320,0,0,Kalibre derinlik ve ham hava/ışık çekimleri bulunamadı.
+DrivingStereo,results/development/driving.csv,2000,0,0,Ham stereo ve karşılık gelen referans etiketleri bulunamadı.
+Spring,results/development/spring.csv,450,0,0,Aynı karelerin stereo ve DSP5 dosyaları bulunamadı.
+RobustSpring,results/development/robust.csv,630,0,0,Aynı kareler bulunamadı. Arşiv ölçütü R1 proxy.
+StereoWaterdrop,results/development/water.csv,76,0,0,Özgün ıslak/kuru çekimler bulunamadı. Arşiv ölçütü R1 proxy.
+ETH3D etiketsiz,results/development/ethclean.csv,20,0,0,Etiketsiz test kontrolünde Bad-2 ölçümü yapılamaz.

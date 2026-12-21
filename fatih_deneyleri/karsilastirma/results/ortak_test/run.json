@@ -1,0 +1,37 @@
+{
+  "methods": [
+    "raw",
+    "clahe",
+    "normalize",
+    "bilateral",
+    "unsharp",
+    "transfer_1",
+    "transfer_2",
+    "transfer_3",
+    "own_detail",
+    "donor_detail",
+    "donor_opening",
+    "blur_transfer",
+    "exposure",
+    "exposure_blur",
+    "edge_median",
+    "mgsr"
+  ],
+  "total_pairs": 460,
+  "rows": 7360,
+  "prior_fatih_exact_pixel_counts": 6900,
+  "mgsr_zip_sha256": "538397ffbe3b98045d22220f9dcbfe6b924c50a34c3bcbd205848c8069208d6f",
+  "max_width": 384,
+  "numpy": "2.5.1",
+  "cv2": "5.0.0",
+  "metric": "finite GT > 0 and < 5000; missing=bad; strict > threshold; per-pair macro",
+  "common_matcher": "StereoExperiment.raw gray SGBM 3WAY 5x5",
+  "source_code_sha256": {
+    "ortak_test.py": "aa1861a1f3a50ef994e7f0c37cdd48c1b8fa04f8db3ffd85e068812fef2e4939",
+    "run_recep.py": "dd8cb0d9802bf42eab6ea51c3ed57f1a670ff25becaf782c0f45094056d7a5b2",
+    "run_benchmark.py": "1e90a4cda47195f5827585d4ea370eefb3149d825974e5e5eee30b821aabab95",
+    "stereo_data.py": "87e0cb1c4c9aada9dd5797a91f4b6f4261f0918fd8d379c17176bc3c2ee1cd1c",
+    "stereo_methods.py": "1b260d7e82fdba528e76750831facc9c0daa50bb4f896cbe253f53f104c3f305",
+    "ek_yontem.py": "6141168f34c991a7c1047f460cdb2b72ff093edc95850557b6bfae821d4c0d76"
+  }
+}

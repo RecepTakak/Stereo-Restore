@@ -1,0 +1,9 @@
+# Görüntüler, referans haritaları ve kullanım koşulları
+
+Veri arşivini kodun bulunduğu stereo_middlebury klasörüne açın. Veri seçimi ve işlemler aşağıdadır.
+
+* Middlebury 2014: Adirondack, Recycle ve Playtable, perfect sürümü. data/ altında kaynak çözünürlüğündeki PNG, kalibrasyon ve PFM dosyaları bulunur. Daniel Scharstein ve ark., “High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth”, GCPR 2014. Veri ve görüntülerin kullanım ve atıf açıklaması: https://vision.middlebury.edu/stereo/data/ . Kaynak: https://vision.middlebury.edu/stereo/data/scenes2014/ .
+* ETH3D Low-Res Two-View: two_view_training.7z ve two_view_training_gt.7z içindeki 27 etiketli çiftin im0.png, im1.png, calib.txt ve disp0GT.pfm dosyaları. Schöps ve ark., “A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos”, CVPR 2017. Veri ve türetilmiş görseller CC BY-NC-SA 4.0 koşullarına tabidir. https://www.eth3d.net/datasets ve https://creativecommons.org/licenses/by-nc-sa/4.0/ .
+* KITTI Stereo 2015: training içinden 000000, 000080 ve 000160 numaralı örneklerin t=10 çifti. Menze ve Geiger, “Object Scene Flow for Autonomous Vehicles”, CVPR 2015. Kaynak dosyalar kitti_original/training/ altındadır. kitti/ klasöründe aynı görüntüler ve deneyde kullanılan dönüştürülmüş GT/kalibrasyon vardır. GT için disp_occ_0 içindeki 16 bit değerler 256'ya bölünmüş, sıfırlar geçersiz olarak işaretlenmiştir. Kamera aralığı P_rect_02 ve P_rect_03 yatay öteleme terimlerinden elde edilmiştir. Dönüşüm prepare_kitti.py içindedir. Veri sağlayıcısının kullanım ve atıf koşulları: https://www.cvlibs.net/datasets/kitti/ ve https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=stereo .
+
+Deney görsellerinde belirtilen ölçekleme, kontrollü gürültü/bulanıklık, onarım ve renklendirme uygulanmıştır. Kaynak veri sahiplerinin koşulları geçerlidir.

@@ -1,0 +1,6 @@
+{
+  "folders": [
+    { "name": "Stereo projesi", "path": "." },
+    { "name": "Ham stereo görüntüleri", "path": "../stereo_lab/datasets" }
+  ]
+}

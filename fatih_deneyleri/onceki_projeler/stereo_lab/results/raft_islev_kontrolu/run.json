@@ -1,0 +1,28 @@
+{
+  "args": {
+    "repo": "vendor/RAFT-Stereo",
+    "checkpoint": "models\\raftstereo-sceneflow.pth",
+    "data": "datasets",
+    "out": "results\\raft_islev_kontrolu",
+    "device": "cpu",
+    "steps": 1,
+    "val_every": 1,
+    "crop": [
+      128,
+      256
+    ],
+    "iters": 2,
+    "scale": 0.5,
+    "seed": 42,
+    "pilot": 1
+  },
+  "train": [
+    "000167"
+  ],
+  "val": [
+    "000180"
+  ],
+  "test": [
+    "000000"
+  ]
+}

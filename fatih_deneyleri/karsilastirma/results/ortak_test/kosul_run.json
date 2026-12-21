@@ -1,0 +1,21 @@
+{
+  "seed": 19631,
+  "per_dataset": 5,
+  "maximum_width": 384,
+  "physical_input_pairs": 25,
+  "condition_cases": 125,
+  "records": 5200,
+  "validated_prior_fatih_rows": 4875,
+  "mgsr_zip_sha256": "538397ffbe3b98045d22220f9dcbfe6b924c50a34c3bcbd205848c8069208d6f",
+  "bad_thresholds_source_px": {
+    "middlebury2014": 2,
+    "middlebury2021": 2,
+    "eth3d": 1,
+    "kitti2012": 3,
+    "kitti2015": 3
+  },
+  "cases_per_dataset": 25,
+  "numpy": "2.5.1",
+  "opencv": "5.0.0",
+  "scoring": "finite GT >0 and <5000; missing prediction or error > threshold is bad"
+}

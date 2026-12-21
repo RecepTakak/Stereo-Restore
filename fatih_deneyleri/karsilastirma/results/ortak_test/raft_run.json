@@ -1,0 +1,52 @@
+{
+  "checkpoint": "raftstereo-sceneflow.pth",
+  "checkpoint_sha256": "ba75bdcb379b4c3942d1e714565d0e66e6b2450a3da8129f54073302d67e0a6d",
+  "model": "princeton-vl/RAFT-Stereo, standard Scene Flow",
+  "device": "cpu",
+  "torch": "2.13.0+cpu",
+  "fp32": true,
+  "width": 384,
+  "iterations": 32,
+  "padding": "official InputPadder, symmetric replicate to multiples of 32",
+  "seed": 19631,
+  "selection": {
+    "middlebury2014": [
+      "Motorcycle",
+      "Pipes",
+      "Teddy"
+    ],
+    "middlebury2021": [
+      "bandsaw1",
+      "octogons1",
+      "traproom2"
+    ],
+    "eth3d": [
+      "delivery_area_3l",
+      "playground_1l",
+      "terrains_2l"
+    ],
+    "kitti2012": [
+      "000064",
+      "000095",
+      "000143"
+    ],
+    "kitti2015": [
+      "000022",
+      "000105",
+      "000155"
+    ]
+  },
+  "limit_per_dataset": 3,
+  "vendor_core": {
+    "core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/corr.py": "3300d754fb379fdf096aef97854d8e6d62fc49359acf5e2317d1d484c8438f5a",
+    "core/extractor.py": "4b68ab8d3f56293605a5776583c1b50e7b5af98acc7bd6b1f423f819336024c8",
+    "core/raft_stereo.py": "226abbff79fa0a10f49341db0444889fac02cd172eafcfae60be60482fdb862b",
+    "core/stereo_datasets.py": "992787712e0509baf69bbf76b67edac4dd32bf9cdf411ae264f502f3f18f267d",
+    "core/update.py": "5c6f81402753c326e365136e4b3248a43c5301327f3d135f465d194e7aff3520",
+    "core/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/utils/augmentor.py": "094fbcc364b59c9107f10632056ba61d86bbaaec28a1f2c14f1f6d56eb4f490b",
+    "core/utils/frame_utils.py": "b5d063c1e42327591ab7ce4a5744650825a61e3c2195091b8ae58b84ed36ad3e",
+    "core/utils/utils.py": "0b9820caba4610dec22066a925fb301cac9374ac3340b9ae0a4f641f5cfb5f00"
+  }
+}
