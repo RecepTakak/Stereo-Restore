@@ -10,9 +10,9 @@ The plug-in sits **before** the matcher. It does not compute depth itself. It do
 
 1. **Find which pixels match.** It makes a rough match between the two images. It keeps only matches that agree in both directions (left to right and right to left).
 2. **Use the good camera as the reference.** Where one image has lost contrast or detail, it adjusts that image toward its partner. It uses the matched points to decide how much.
-3. **Keep a change only if it helps.** After each proposed correction it checks the matches again in the reverse direction. If the two images do not agree better by a clear margin, it throws the change away.
+3. **Keep a patch repair only if it helps.** A patch repair corrects contrast, brightness and colour from matched patches. The plug-in checks it on the matches in the reverse direction. If the two images do not agree better by a clear margin, it throws the repair away. The other repairs have their own evidence tests (see below).
 
-A clean pair gets no edits: both images come back byte for byte the same. There is no deep learning, no training, no weather classifier, and no input that tells the plug-in what is wrong.
+When no step finds evidence of damage, both images come back byte for byte the same. A few healthy pairs are still edited: 21 of 355 in the hidden Middlebury 2021 test. There is no deep learning, no training, no weather classifier, and no input that tells the plug-in what is wrong.
 
 ## Interface
 

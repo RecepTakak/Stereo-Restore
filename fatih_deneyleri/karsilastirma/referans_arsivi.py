@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-COMMIT = "1133b28d6189092ec4778c53e69c2a5e4ac4c401"
+COMMIT = "b5e2dc27003729831fde913395b57aa85a61a56a"
 URL = f"https://codeload.github.com/RecepTakak/Stereo-Restore/zip/{COMMIT}"
 PREFIX = "Stereo-Restore-main/"
 DESTINATION = Path(__file__).resolve().parent / "references" / "Stereo-Restore-main.zip"

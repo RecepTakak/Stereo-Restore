@@ -23,43 +23,43 @@ figcaption{font-weight:650;margin-bottom:6px;font-size:15px}.frame{background:#1
 details{margin:9px 0;border-top:1px solid #b8c7be;padding-top:10px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin:7px 0}footer{margin-top:14px;background:#e8ede5}footer>div{padding:9px 0;font-size:12px;color:#456155}a{color:#006358}
 @media(max-width:720px){.figures{grid-template-columns:1fr;gap:10px}#scene{width:100%}header>div{padding:10px 0}main{padding-top:9px}.tools{gap:8px}}
 .results{margin-top:12px;padding:10px 14px;border-left:3px solid #09685e;background:#e8eee7}.results .metrics{gap:7px 22px;margin:0}.results p{font-size:14px;margin:6px 0 0}.results #interpretation{font-weight:550}.metric strong{margin-left:4px}
+.result{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin:8px 0 2px}.result .big{font-size:clamp(26px,3vw,42px);font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.result .big.after{color:#09685e}.result .big.same{color:#90401e}.result .note{font-size:15px;color:#32554a}.badge{font-size:13px;font-weight:650;border-radius:4px;padding:3px 8px;background:#dcece3;color:#0b4f47;margin-left:10px;white-space:nowrap}.badge.added{background:#f3e3d3;color:#7a3b16}
+.figures{margin:0 auto;gap:10px 16px}figcaption{margin-bottom:3px;font-size:15px;line-height:20px}figcaption.after{color:#09685e}
+header>div{padding:9px 0;align-items:center}h1{font-size:24px;margin-right:8px}.nav{border:0;padding:0}header button{color:#dcece3;border-color:#5f7f7c}header button:hover{background:#2a5355}header button.on{background:#9ae3c7;border-color:#9ae3c7;color:#122629}
+main{padding-top:10px}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 30px}h2{font-size:26px;margin:0 0 2px}.condition{margin:0}.result{margin:0;align-items:center}.result .big{font-size:38px;line-height:1.1}.tools{margin:7px 0 5px}#scene{margin:0;font-size:12px}
+/* Tam ekran düzeni: dört panel, kenar boşlukları dışında ekranı doldurur. */
+main,header>div{width:auto;margin:0;padding-left:clamp(14px,1.5vw,34px);padding-right:clamp(14px,1.5vw,34px)}
+h1{font-size:clamp(22px,1.7vw,34px)}h2{font-size:clamp(23px,1.9vw,38px)}.condition{font-size:clamp(15px,1.15vw,23px)}.badge{font-size:clamp(12px,.9vw,18px)}
+button{font-size:clamp(14px,1vw,20px)}.result .big{font-size:clamp(34px,2.9vw,60px)}.result .note{font-size:clamp(14px,1.05vw,21px)}figcaption{font-size:clamp(14px,1vw,20px);line-height:1.35}
+.tools{flex-wrap:nowrap;margin:6px 0 4px}.legend{margin:0;min-height:0;font-size:clamp(12px,.9vw,17px);flex:1;justify-content:center}
+.figures{grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px clamp(10px,.9vw,20px)}figure{display:flex;flex-direction:column;min-height:0}.frame{flex:1;min-height:0}.frame img{width:100%;height:100%;object-fit:cover}
+.hint{margin:14px 0 6px;font-size:clamp(14px,1.05vw,20px)}details{font-size:clamp(14px,1vw,19px);margin-bottom:24px;max-width:1500px}
+@media(max-width:720px){.figures{height:auto!important;grid-template-rows:none}.frame img{height:auto}.tools{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header><div><h1>MGSR</h1></div></header>
+<header><div><h1>MGSR</h1><nav class="nav" id="examples" aria-label="Select a photo pair"></nav></div></header>
 <main>
-<nav class="nav" id="examples" aria-label="Select a stereo pair"></nav>
-<h2 id="title"></h2>
-<p class="condition" id="condition"></p>
+<div class="top">
+  <div><h2 id="title"></h2><p class="condition"><span id="condition"></span><span class="badge" id="badge"></span></p></div>
+  <div class="result" aria-live="polite"><span class="note">Error</span><span class="big" id="raw"></span><span class="big" aria-hidden="true">→</span><span class="big after" id="rest"></span><span class="note" id="gain"></span></div>
+</div>
 <div class="tools">
   <div class="switches" id="modes" role="group" aria-label="View"></div>
-  <div class="switches" id="cameras" role="group" aria-label="Camera"></div>
+  <div class="legend" id="legend"></div>
   <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
 </div>
-<div class="figures">
-  <figure><figcaption id="l1"></figcaption><div class="frame"><img id="i1" alt=""></div></figure>
-  <figure><figcaption id="l2"></figcaption><div class="frame"><img id="i2" alt=""></div></figure>
-</div>
-<div class="legend" id="legend"></div>
-<section class="results" aria-label="Disparity error for this pair" aria-live="polite">
-  <div class="metrics">
-    <span class="metric">Bad-2 before <strong id="raw"></strong></span>
-    <span class="metric">Bad-2 after MGSR <strong id="rest"></strong></span>
-    <span class="metric">Absolute change <strong class="gain" id="gain"></strong></span>
-    <span class="metric">Relative change <strong class="gain" id="relative"></strong></span>
-  </div>
-  <p class="definition"><strong>Bad-2</strong> is the percentage of pixels with known reference disparity for which SGBM gives no estimate or misses the reference by more than 2 pixels. Lower is better.</p>
-  <p id="interpretation"></p>
-</section>
-<p class="hint" id="hint"></p>
+<div class="figures" id="figures"></div>
+<p class="hint"><span id="hint"></span> <span id="scene"></span></p>
 <details id="detail"><summary>How the comparison works</summary>
-<p>Both runs use the same grayscale SGBM matcher, the same 128-pixel disparity search range and the same labelled pixels in the left image. Only the input images change. The reference disparity is used for scoring and display.</p>
-<p>The absolute change is the difference between the two error rates, in percentage points. The relative change divides that difference by the error rate before restoration. Both are calculated before rounding.</p>
-<p id="metrics-more"></p><p id="version"></p>
-<p>These three examples were selected from 594 trials with controlled degradations on real ETH3D images. Data from <a href="https://www.eth3d.net/" rel="noreferrer">ETH3D, Schöps et al. (CVPR 2017)</a>. Images and derivatives are available under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA 4.0</a>. <a id="repo" href="https://github.com/RecepTakak/Stereo-Restore" rel="noreferrer">MGSR source code</a>.</p>
+<p><strong>Error</strong> is the share of checked pixels with a wrong or missing distance (Bad-2: no answer, or more than 2 pixels wrong). Lower is better. The matcher is the same before and after: SGBM, as in the slides. Only the photos change. MGSR does not see the correct distances. The page cuts the photos to fit the screen. The error is for the full photo.</p>
+<p id="interpretation"></p><p id="metrics-more"></p>
+<p><strong>We chose strong examples.</strong> The averages are smaller. Rainy road, 500 frames: 47.63% to 44.09%. Middlebury 2005 and 2006, 216 pairs with different light: 65.85% to 46.61%. ETH3D, 594 pairs with and without added damage: 47.67% to 27.43%. All examples are development data.</p>
+<p>Photos: <a href="https://drivingstereo-dataset.github.io/" rel="noreferrer">DrivingStereo</a>, Yang et al. (CVPR 2019), MIT licence. Its correct distances come from a laser scanner, so only some pixels are checked. <a href="https://vision.middlebury.edu/stereo/data/" rel="noreferrer">Middlebury 2006</a>, Scharstein and Pal (CVPR 2007), Hirschmüller and Scharstein (CVPR 2007). <a href="https://www.eth3d.net/" rel="noreferrer">ETH3D</a>, Schöps et al. (CVPR 2017), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA 4.0</a>, also for the changed photos. <a id="repo" href="https://github.com/RecepTakak/Stereo-Restore" rel="noreferrer">MGSR source code</a>.</p>
+<p id="version"></p>
 </details>
 </main>
-<footer><div>Use the left and right arrow keys to switch between examples. Select Zoom in to inspect the same area in both panels.</div></footer>
 <script id="results" type="application/json">__MGSR_DATA__</script>
 <script>
 "use strict";
@@ -68,7 +68,7 @@ const $ = id => document.getElementById(id);
 const number = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const integer = new Intl.NumberFormat("en-US");
 const percent = value => number.format(value) + "%";
-let entry = 0, camera = 0, mode = 0, zoom = false;
+let entry = 0, mode = 0, zoom = false;
 
 function buttons(parent, labels, active, onPick) {
   $(parent).replaceChildren(...labels.map((label, index) => {
@@ -84,95 +84,94 @@ function buttons(parent, labels, active, onPick) {
 
 function choose(index) {
   entry = index;
-  camera = data.examples[index].side;
   mode = 0;
   zoom = false;
   render();
 }
 
-function image(id, url, label, center) {
-  const element = $(id);
-  element.src = url;
-  element.alt = label;
-  element.style.transformOrigin = center[0] * 100 + "% " + center[1] * 100 + "%";
-  element.style.transform = zoom ? "scale(2.5)" : "none";
+// Her görünüm dört paneldir. Izgara, üst bölümden kalan bütün ekranı doldurur.
+let panels = [];
+function figures(list) {
+  panels = list;
+  $("figures").replaceChildren(...list.map(([label, url, center, after]) => {
+    const figure = document.createElement("figure"), caption = document.createElement("figcaption");
+    const frame = document.createElement("div"), img = document.createElement("img");
+    caption.textContent = label;
+    caption.classList.toggle("after", Boolean(after));
+    frame.className = "frame";
+    img.src = url;
+    img.alt = label;
+    frame.append(img);
+    figure.append(caption, frame);
+    return figure;
+  }));
 }
 
-function showMetrics(example) {
-  const before = example.raw.bad2;
-  const after = example.restored.bad2;
-  const difference = after - before;
-  const direction = difference > 0 ? "increase" : "decrease";
-  const count = example.raw.pixels;
-  const errorsBefore = Math.round(count * before / 100);
-  const errorsAfter = Math.round(count * after / 100);
-  const net = example.fixed - example.lost;
+// object-fit: cover görüntüyü çerçeveye kırpar. Yakın plan merkezi kırpılmış çerçeveye çevrilir.
+function place() {
+  const c = data.examples[entry], box = $("figures");
+  const top = box.getBoundingClientRect().top + scrollY;
+  box.style.height = Math.max(420, innerHeight - top - 14) + "px";
+  box.querySelectorAll("img").forEach((img, i) => {
+    const ratio = (c.width / c.height) / (img.clientWidth / img.clientHeight);
+    const share = [Math.min(1, 1 / ratio), Math.min(1, ratio)];  // Görünen genişlik ve yükseklik oranı.
+    const origin = panels[i][2].map((value, k) => 100 * Math.min(1, Math.max(0, (value - (1 - share[k]) / 2) / share[k])));
+    img.style.transformOrigin = origin[0] + "% " + origin[1] + "%";
+    img.style.transform = zoom ? "scale(2.2)" : "none";
+  });
+}
 
+function showMetrics(c) {
+  const before = c.raw.bad2, after = c.restored.bad2, change = before - after;
+  const count = c.raw.pixels, wrong = value => integer.format(Math.round(count * value / 100));
   $("raw").textContent = percent(before);
   $("rest").textContent = percent(after);
-  $("gain").textContent = difference === 0 ? "No change" : number.format(Math.abs(difference)) + " percentage points " + (difference > 0 ? "higher" : "lower");
-  $("relative").textContent = before === 0 ? "Undefined (zero baseline)" :
-    difference === 0 ? "0.00%" : percent(100 * Math.abs(difference) / before) + " " + direction;
-  for (const id of ["gain", "relative"]) $(id).classList.toggle("loss", difference > 0);
-
-  const netText = net === 0 ? "The total error count stayed the same." :
-    "That is " + integer.format(Math.abs(net)) + (net > 0 ? " fewer" : " more") + " errors overall.";
-  $("interpretation").textContent = "Of the same " + integer.format(count) +
-    " labelled pixels, " + integer.format(errorsBefore) + " were counted as errors before restoration and " +
-    integer.format(errorsAfter) + " after. " + netText;
-  $("metrics-more").textContent = "Coverage is the share of labelled pixels with a valid estimate. It changed from " +
-    percent(example.raw.coverage) + " to " + percent(example.restored.coverage) + ". " +
-    integer.format(example.fixed) + " pixels became correct and " + integer.format(example.lost) + " became incorrect.";
+  $("rest").classList.toggle("same", change <= 0);
+  $("gain").textContent = change === 0 ? "No change" : Math.round(100 * Math.abs(change) / before) + (change > 0 ? "% of the errors are gone" : "% more errors");
+  $("interpretation").textContent = "In this example: " + integer.format(count) + " checked pixels. Wrong or missing before: " +
+    wrong(before) + ". After: " + wrong(after) + ". Repaired: " + integer.format(c.fixed) + ". New errors: " + integer.format(c.lost) + ".";
+  $("metrics-more").textContent = "Pixels with an answer: " + percent(c.raw.coverage) + " before, " + percent(c.restored.coverage) +
+    " after. Search range: " + c.ndisp + " pixels.";
 }
 
 function render() {
-  const c = data.examples[entry];
+  const c = data.examples[entry], [left, right] = c.centers;
   buttons("examples", data.examples.map((v, i) => (i + 1) + ". " + v.title), entry, choose);
-  const scene = document.createElement("span");
-  scene.id = "scene";
-  scene.textContent = "ETH3D · " + c.scene + " · " + c.width + " × " + c.height + " px";
-  $("examples").append(scene);
-  buttons("modes", ["Camera images", "Disparity", "Pixel changes"], mode, i => { mode = i; render(); });
-  buttons("cameras", ["Left camera", "Right camera"], camera, i => { camera = i; render(); });
-  $("cameras").style.display = mode === 0 ? "flex" : "none";
+  $("scene").textContent = c.dataset + " · " + c.scene;
+  buttons("modes", ["Photos", "Distance maps", "What changed"], mode, i => { mode = i; render(); });
   $("zoom").classList.toggle("on", zoom);
   $("zoom").setAttribute("aria-pressed", String(zoom));
   $("zoom").textContent = zoom ? "Zoom out" : "Zoom in";
   $("title").textContent = c.title;
   $("condition").textContent = c.condition;
+  $("badge").textContent = c.real ? "Real photos, nothing added" : "Real photos, damage added by us";
+  $("badge").classList.toggle("added", !c.real);
+  $("hint").textContent = c.focus;
 
-  let pair, titles;
   if (mode === 0) {
-    pair = c.photos[camera];
-    const side = camera === 0 ? "Left" : "Right";
-    titles = [side + " camera before restoration", side + " camera after MGSR"];
-    $("legend").textContent = "Both panels show the same region of the selected camera.";
-    $("hint").textContent = c.focus;
+    const note = i => c.changed[i] ? "" : " (not changed)";
+    figures([["Left photo", c.photos[0][0], left], ["Right photo", c.photos[0][1], right],
+             ["Left photo after MGSR" + note(0), c.photos[1][0], left, true],
+             ["Right photo after MGSR" + note(1), c.photos[1][1], right, true]]);
+    $("legend").replaceChildren();
   } else if (mode === 1) {
-    pair = c.disparities.slice(0, 2);
-    titles = ["SGBM on the input pair", "SGBM after MGSR"];
-    $("legend").innerHTML = "<span>Disparity (px)</span><span>0</span><span class='scale'></span><span>" +
-      c.vmax + " or more</span><span><i style='background:#000'></i>No estimate</span>";
-    $("hint").textContent = "Both maps use the same colour scale. Look for gaps and breaks along continuous surfaces.";
+    figures([["Left photo", c.photos[0][0], left], ["Left photo after MGSR", c.photos[1][0], left, true],
+             ["Distance map before", c.disparities[0], left], ["Distance map after MGSR", c.disparities[1], left, true]]);
+    $("legend").innerHTML = "<span>Far</span><span class='scale'></span><span>Near</span><span><i style='background:#000'></i>No answer</span>";
   } else {
-    pair = [c.disparities[2], c.changes];
-    titles = ["Reference disparity in the left view", "Pixel changes after MGSR"];
-    const labels = [["#38b1d8","Newly correct"],["#f07436","Newly incorrect"],["#b8c6c7","Correct in both"],
-                    ["#323740","Incorrect in both"],["#000","No reference"]];
-    $("legend").innerHTML = "<span>Left panel: 0–" + c.vmax + " px. Black marks unlabelled pixels.</span>" +
-      labels.map(([color,label]) => "<span><i style='background:" + color + "'></i>" + label + "</span>").join("");
-    $("hint").textContent = integer.format(c.fixed) + " pixels became correct and " +
-      integer.format(c.lost) + " became incorrect under the 2-pixel tolerance.";
+    figures([["Distance map before", c.disparities[0], left], ["Distance map after MGSR", c.disparities[1], left, true],
+             ["Correct distances", c.disparities[2], left], ["What changed after MGSR", c.changes, left, true]]);
+    const labels = [["#38b1d8","Repaired"],["#f07436","New error"],["#b8c6c7","Correct before and after"],
+                    ["#323740","Wrong before and after"],["#000","Not checked"]];
+    $("legend").innerHTML = labels.map(([color,label]) => "<span><i style='background:" + color + "'></i>" + label + "</span>").join("");
   }
-  $("l1").textContent = titles[0];
-  $("l2").textContent = titles[1];
-  image("i1", pair[0], titles[0], c.center);
-  image("i2", pair[1], titles[1], c.center);
   showMetrics(c);
+  place();
   $("version").textContent = "MGSR revision " + data.commit.slice(0,9) + " · OpenCV " + data.opencv + " · NumPy " + data.numpy + ".";
   $("repo").href = "https://github.com/RecepTakak/Stereo-Restore/tree/" + data.commit;
 }
 $("zoom").onclick = () => { zoom = !zoom; render(); };
+addEventListener("resize", place);
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {

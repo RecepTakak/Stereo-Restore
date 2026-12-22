@@ -1,6 +1,7 @@
-"""MGSR'yi üç paketlenmiş ETH3D çifti üzerinde çalıştırıp çevrimdışı sunum üretir."""
+"""MGSR'yi paketlenmiş altı stereo çift üzerinde çalıştırıp çevrimdışı sunum üretir."""
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import json
 import os
@@ -16,10 +17,9 @@ import numpy as np
 
 # Çalışma dizini değişse de hem demo verileri hem de proje modülleri bulunur.
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
+# Depoda karsilastirma, fatih_deneyleri içindedir; final düzeninde yan yanadır. İkisi de çalışır.
+sys.path[:0] = [str(HERE.parent), str(HERE.parent.parent)]
 from fatih_deneyleri.stereo_data import read_image
-from fatih_deneyleri.stereo_methods import StereoExperiment
 from karsilastirma.referans_arsivi import COMMIT, DESTINATION, verify_archive
 from karsilastirma.run_recep import frozen_modules
 
@@ -27,33 +27,47 @@ from karsilastirma.run_recep import frozen_modules
 @dataclass(frozen=True)
 class Example:
     folder: str
+    dataset: str
     scene: str
     title: str
     condition: str
     focus: str
-    side: int     # Açılışta hangi kamera gösterilsin? Sol = 0, sağ = 1.
-    center: tuple[float, float]  # Yakın planın merkezi, görüntü boyutuna oranla.
+    center: tuple[float, float]  # Sol görüntüde yakın planın merkezi, boyuta oranla.
+    real: bool = False           # Hasar gerçek mi, yoksa sonradan mı eklendi?
+    ndisp: int = 128
 
 
 EXAMPLES = (
-    Example("01_bulaniklik", "delivery_area_1l", "Blur in the left camera",
-            "Gaussian blur (σ = 4 px) was added to the left image. The right image is clean.",
-            "Zoom in on an edge, then switch to Disparity to see where SGBM recovered a match.",
-            0, (0.53, 0.65)),
-    Example("02_gurultu", "playground_1l", "Noise in the right camera",
-            "Gaussian noise (σ = 30 intensity levels) was added to the right image. The left image is clean.",
-            "Zoom in to see the noise. Switch to Disparity to see where gaps in the original estimate were filled.",
-            1, (0.56, 0.55)),
-    Example("03_odak_kaybi", "electro_1l", "Defocus in both cameras",
-            "A disk-shaped blur with a radius of 6 px was applied to both images.",
-            "Inspect the same edge in both cameras, then open Pixel changes to see where restoration helped and where it introduced errors.",
-            0, (0.50, 0.56)),
+    Example("00_yagmurlu_yol", "DrivingStereo", "rainy road, 2018-08-17-10-29-10-228", "Rain and haze",
+            "A car in real rain. The left view is hazy. The right view is clear.",
+            "Zoom in on the trees and the road edge. Then open Distance maps to see the road come back.",
+            (0.78, 0.50), real=True),
+    Example("04_karanlik_aydinlik", "Middlebury 2006", "Rocks2", "Dark and bright",
+            "The left photo is dark. The right photo is bright and has different light.",
+            "MGSR makes the left photo agree with the right photo. It does not change the right photo.",
+            (0.45, 0.40), real=True, ndisp=256),
+    Example("05_odak_disi", "ETH3D", "electro_2l", "Out of focus",
+            "We made the left photo blurry. The right photo is sharp.",
+            "Zoom in to see the fine lines come back.", (0.50, 0.50)),
+    Example("06_yagmur_cizgileri", "ETH3D", "playground_1s", "Rain streaks",
+            "We added different rain streaks to both photos.",
+            "A streak is in one photo only. The building is in both. MGSR keeps what both photos agree on.",
+            (0.40, 0.60)),
+    Example("07_dusuk_isik_gurultusu", "ETH3D", "delivery_area_2l", "Noise",
+            "We added strong noise to both photos, as in low light.",
+            "Zoom in on the van. The noise goes down and the shape stays.", (0.62, 0.45)),
+    Example("08_iki_kamera_puslu", "DrivingStereo", "hazy road, 2018-10-25-08-18-12-014", "No help",
+            "Haze in both photos. There is no clear photo to learn from.",
+            "This is a limit. MGSR finds no repair that it can trust, so it changes nothing.",
+            (0.45, 0.40), real=True),
 )
 
 
 def image_uri(image, *, photo=False):
     """Fotoğrafın gösterim kopyasını JPEG, hata sınıflarını kayıpsız PNG olarak göm."""
-    ext, params = (".jpg", [cv2.IMWRITE_JPEG_QUALITY, 95]) if photo else (".png", [cv2.IMWRITE_PNG_COMPRESSION, 6])
+    if photo and image.shape[1] > 1280:
+        image = cv2.resize(image, (1280, round(1280 * image.shape[0] / image.shape[1])), interpolation=cv2.INTER_AREA)
+    ext, params = (".jpg", [cv2.IMWRITE_JPEG_QUALITY, 92]) if photo else (".png", [cv2.IMWRITE_PNG_COMPRESSION, 6])
     ok, encoded = cv2.imencode(ext, image, params)
     if not ok:
         raise OSError("Sunum görseli kodlanamadı.")
@@ -71,6 +85,15 @@ def disparity_image(disparity, vmax):
     return colored
 
 
+def thicken(image, known):
+    """Seyrek lazer etiketlerini yalnız gösterim için 3 x 3 piksele genişlet. Ölçümü değiştirmez."""
+    if known.mean() > 0.3:
+        return image
+    grown = cv2.dilate(image, np.ones((3, 3), np.uint8))
+    grown[known] = image[known]
+    return grown
+
+
 def error_transitions(before, after, truth):
     """İki piksel eşiğinde, aynı etiketli piksellerin doğruluk durumu nasıl değişti?"""
     known = np.isfinite(truth)
@@ -84,7 +107,7 @@ def error_transitions(before, after, truth):
     change[known & was_ok & now_ok] = (199, 198, 184)
     change[fixed] = (216, 177, 56)
     change[lost] = (54, 116, 240)
-    return change, int(fixed.sum()), int(lost.sum())
+    return thicken(change, known), int(fixed.sum()), int(lost.sum())
 
 
 def measure(example, frozen):
@@ -97,22 +120,29 @@ def measure(example, frozen):
     h, w = pair[0].shape[:2]
     if pair[0].shape != pair[1].shape or truth.shape != (h, w):
         raise ValueError(f"{example.scene}: kamera ve etiket boyutları farklı.")
-    # ETH3D için ortak deneydeki 128 px arama sınırı her iki ölçümde de sabittir.
-    calibration = {"width": w, "ndisp": 128}
+    # Sunumdaki ve depodaki renkli SGBM. Arama sınırı ve eşleyici iki ölçümde de aynıdır.
+    calibration = {"width": w, "ndisp": example.ndisp}
     restored = frozen.auto_restore(*pair, calibration)
-    before = StereoExperiment(*pair, 128).predict("raw")
-    after = StereoExperiment(*restored, 128).predict("raw")
+    engine = frozen.make_sgbm(calibration)
+    before, after = (frozen.disparity_pixels(engine.compute(*views)) for views in (pair, restored))
     base_score, rest_score = (frozen.score(pred, truth) for pred in (before, after))
     changes, fixed, lost = error_transitions(before, after, truth)
     # Uç değerlerin renk dağılımını ezmemesi için yalnız gösterimi %99'da doyur.
     vmax = max(1, int(np.ceil(np.nanpercentile(truth, 99))))
+    # Yakın plan iki kamerada aynı yeri göstersin: sağ merkez, oradaki disparite kadar kayar.
+    x, y = round(example.center[0] * w), round(example.center[1] * h)
+    near = truth[max(0, y - 25):y + 25, max(0, x - 25):x + 25]
+    shift = float(np.nanmedian(near)) / w if np.isfinite(near).any() else 0.0
     return {
-        "scene": example.scene, "title": example.title, "condition": example.condition,
-        "focus": example.focus, "side": example.side, "center": example.center,
+        "dataset": example.dataset, "scene": example.scene, "title": example.title, "real": example.real,
+        "condition": example.condition, "focus": example.focus, "ndisp": example.ndisp,
+        "centers": [example.center, (example.center[0] - shift, example.center[1])],
+        "changed": [bool((old != new).any()) for old, new in zip(pair, restored)],
         "width": w, "height": h, "vmax": vmax, "raw": base_score, "restored": rest_score,
         "fixed": fixed, "lost": lost,
-        "photos": [[image_uri(image, photo=True) for image in view] for view in zip(pair, restored)],
-        "disparities": [image_uri(disparity_image(d, vmax)) for d in (before, after, truth)],
+        "photos": [[image_uri(image, photo=True) for image in views] for views in (pair, restored)],
+        "disparities": [image_uri(disparity_image(d, vmax)) for d in (before, after)] +
+                       [image_uri(thicken(disparity_image(truth, vmax), np.isfinite(truth)))],
         "changes": image_uri(changes),
     }
 
@@ -153,11 +183,11 @@ def main():
     cv2.setNumThreads(1)
     cases = []
     with ZipFile(DESTINATION) as archive, frozen_modules(archive) as (frozen, _, _):
-        for i, example in enumerate(EXAMPLES, start=1):
-            print(f"[{i}/{len(EXAMPLES)}] {example.scene} hesaplanıyor...", flush=True)
-            case = measure(example, frozen)
-            print(f"    Bad-2: %{case['raw']['bad2']:.2f} -> %{case['restored']['bad2']:.2f}", flush=True)
-            cases.append(case)
+        # OpenCV hesap sırasında GIL'i bırakır. Üç iş parçacığı belleği sınırlı tutar ve süreyi kısaltır.
+        with ThreadPoolExecutor(3) as pool:
+            for i, case in enumerate(pool.map(lambda example: measure(example, frozen), EXAMPLES), start=1):
+                print(f"[{i}/{len(EXAMPLES)}] {case['title']}: hata %{case['raw']['bad2']:.2f} -> %{case['restored']['bad2']:.2f}", flush=True)
+                cases.append(case)
     save_page(path, cases)
     print(f"Sunum hazır: {path}")
     if not args.no_browser:

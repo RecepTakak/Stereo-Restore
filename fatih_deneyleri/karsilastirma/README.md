@@ -28,7 +28,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m karsilastirma.rapor_uret
 ```
 
-Referans hazırlama komutu, depoya dahil edilen [özgün kaynak arşivini](references/Stereo-Restore-main.zip) doğrular. Böylece aynı MGSR kodu ve arşiv ölçümleri çevrimdışı da kullanılabilir. İnternetsiz kullanım için elindeki ZIP’i `python -m karsilastirma.referans_arsivi --source <dosya>` ile hazırlayabilirsin. 85 kaynak ve sonuç dosyasının adları ile içerikleri doğrulanır. Veri kullanan adımlarda `STEREO_DATA_DIR` veya `--data` ile veri kökünü ver. Princeton ve çoklu pozlama gibi özgün düzenler için `run_recep --data` ilgili arşivin veri kökünü bekler. [Recep’in projesi ve sabit sürüm](https://github.com/RecepTakak/Stereo-Restore/tree/1133b28d6189092ec4778c53e69c2a5e4ac4c401) · [Kaynak ve veri düzeni](references/README.md)
+Referans hazırlama komutu, depoya dahil edilen [özgün kaynak arşivini](references/Stereo-Restore-main.zip) doğrular. Böylece aynı MGSR kodu ve arşiv ölçümleri çevrimdışı da kullanılabilir. İnternetsiz kullanım için elindeki ZIP’i `python -m karsilastirma.referans_arsivi --source <dosya>` ile hazırlayabilirsin. 85 kaynak ve sonuç dosyasının adları ile içerikleri doğrulanır. Veri kullanan adımlarda `STEREO_DATA_DIR` veya `--data` ile veri kökünü ver. Princeton ve çoklu pozlama gibi özgün düzenler için `run_recep --data` ilgili arşivin veri kökünü bekler. [Recep’in projesi ve sabit sürüm](https://github.com/RecepTakak/Stereo-Restore/tree/b5e2dc27003729831fde913395b57aa85a61a56a) · [Kaynak ve veri düzeni](references/README.md)
 
 | Betik | Hangi karşılaştırmayı yapıyor? |
 |---|---|

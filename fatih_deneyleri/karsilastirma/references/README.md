@@ -6,7 +6,7 @@ SHA-256 değeri `538397ffbe3b98045d22220f9dcbfe6b924c50a34c3bcbd205848c8069208d6
 
 ## Aynı çiftte karşılaştırma
 
-Depo kökünde, seçtiğiniz Python ortamından çalıştırın. Depodaki özgün arşivi doğrulamak için önce `python -m karsilastirma.referans_arsivi` komutunu kullanın. [Karşılaştırmadaki sabit Git sürümü](https://github.com/RecepTakak/Stereo-Restore/tree/1133b28d6189092ec4778c53e69c2a5e4ac4c401)
+Depo kökünde, seçtiğiniz Python ortamından çalıştırın. Depodaki özgün arşivi doğrulamak için önce `python -m karsilastirma.referans_arsivi` komutunu kullanın. [Karşılaştırmadaki sabit Git sürümü](https://github.com/RecepTakak/Stereo-Restore/tree/b5e2dc27003729831fde913395b57aa85a61a56a)
 
 ```powershell
 python -m karsilastirma.run_recep --suite local

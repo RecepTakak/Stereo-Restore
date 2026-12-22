@@ -1,12 +1,12 @@
 # MGSR: Match-Gated Stereo Restoration
 
-MGSR cleans a rectified stereo pair **before** a standard matcher such as OpenCV SGBM. It is classical: no deep learning, no training and no defect label. A clean pair passes through unchanged.
+MGSR cleans a rectified stereo pair **before** a standard matcher such as OpenCV SGBM. It is classical: no deep learning, no training and no defect label. When it finds no evidence of damage, it returns the pair unchanged.
 
 ## How it works
 
 1. **Repair each camera.** Fix clipped samples, blur, noise and a lifted dark level (veil), but only where evidence is found.
 2. **Use the healthy camera as the reference.** Where one image has lost contrast or detail (fog, rain, a wet lens, a different exposure), adjust it toward its partner. Matches that agree in both directions decide how much.
-3. **Gate every edit by matching.** Keep an edit only if the two images then match better by a clear margin. Otherwise, throw it away.
+3. **Check every patch repair.** A patch repair corrects contrast, brightness and colour from matched patches. Keep it only if the two images then match better by a clear margin. Otherwise, throw it away. The other repairs have their own evidence tests.
 
 Step 3 gives the name. Details: [docs/METHOD.md](docs/METHOD.md).
 
