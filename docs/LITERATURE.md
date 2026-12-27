@@ -7,6 +7,7 @@ Published numbers use other datasets, thresholds and masks. **Only results compu
 | Study | What it does | How it relates to ours |
 |---|---|---|
 | [Jiao et al., IJCV 2017](https://link.springer.com/article/10.1007/s11263-017-1015-9) | Joint denoising and disparity: stereo structure guides non-local denoising, with a noise-tolerant cost and multiscale iteration. | Closest idea. We return a repaired image pair for an unchanged matcher, and we tested whether a second pass helps (it did not). We ran the released demo on two Motorcycle cases only; no full reproduction. |
+| [Doutre & Nasiopoulos, JVRB 2012](https://doi.org/10.20385/1860-2037/9.2012.4) | Pre-processing for a pair with one blurred image: DCT bands of both images get the same energy. | Closest setup: one bad image and an unchanged matcher. Made for blur, without matching points. We implemented it and ran it on the same pairs ([report](../report/README.md)). |
 | [Heo, Lee & Lee, CVPR 2007](https://doi.org/10.1109/CVPR.2007.382999); [Alkinani & El-Sakka, ICIAR 2016](https://www.csd.uwo.ca/~melsakka/publications/conferences/pdfs/2016_iciar_monagi.pdf) | Non-local restoration and cross-view patch pooling. | Earlier uses of the other view. We measure the effect on disparity errors against the same filters applied to each view alone. |
 | [H. Li et al., Sensors 2023](https://www.mdpi.com/1424-8220/23/17/7372) | Thermal stereo: non-local means, SGBM, weighted least squares. | We adapted the sequence to colour images. It was the strongest external method on 63 noisy pairs (66.40 vs our 62.13 at the time). |
 | [Z. Li et al., Electronic Research Archive 2024](https://www.aimspress.com/article/doi/10.3934/era.2024195) | Improved Census cost and adaptive cross-pyramid aggregation. | We adapted its consistency and filling stage, and its cost with four-path SGM. The full aggregator is untested here. |
@@ -27,5 +28,5 @@ Published numbers use other datasets, thresholds and masks. **Only results compu
 
 ## What we can claim
 
-- Borrowing detail from the healthy camera lowers SGBM and StereoBM errors on real one-bad pairs, on unseen scenes, compared with leaving the pair alone and with simple per-image methods we ran (CLAHE, local standardisation, IPOL dehazing).
+- Borrowing detail from the healthy camera lowers SGBM and StereoBM errors on real one-bad pairs, on unseen scenes, compared with leaving the pair alone. On development scenes it also beats the simple per-image methods we ran (CLAHE, local standardisation, IPOL dehazing).
 - We cannot rank against published scores from other papers.

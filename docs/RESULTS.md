@@ -108,7 +108,7 @@ IPOL is our own implementation of Lisani and Hessel (2024), Algorithm 5. We did 
 
 - Large gain when **one camera** is degraded: −6.7 points on hidden Princeton, −12.8 on hidden Middlebury 2021 exposure pairs. It is much better than CLAHE, standardisation and IPOL dehazing on these pairs.
 - **Clean pairs are left alone:** 0 of 40 clear hidden Princeton pairs edited; no flash pair edited.
-- Helps **both matchers** on one-bad pairs. No hidden pair got worse on both SGBM and StereoBM.
+- Helps **both matchers** on one-bad pairs. No hidden Princeton or exposure pair got worse on both SGBM and StereoBM. Five of the 355 matched pairs did.
 - No training data, no labels, no tuned per-dataset constants. One entry point for every kind of damage.
 
 **Cons**

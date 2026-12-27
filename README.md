@@ -74,6 +74,7 @@ Download the data first ([data/README.md](data/README.md)). Then:
 | `eval/` | Princeton and Middlebury evaluation, and summary tables with bootstrap intervals. |
 | `tests/` | 19 unit tests. |
 | `results/` | Result CSVs: `hidden/` (the one-time test) and `development/`. |
+| `report/` | Draft of the final report (PDF and Word, needs human review), and its extra tests with their scores. |
 | `examples/` | Before/after disparity and error maps for four pairs. |
 | `docs/` | [METHOD](docs/METHOD.md) · [RESULTS](docs/RESULTS.md) · [EXPERIMENTS](docs/EXPERIMENTS.md) · [PROTOCOL](docs/PROTOCOL.md) · [LITERATURE](docs/LITERATURE.md) · [OPEN_QUESTIONS](docs/OPEN_QUESTIONS.md) |
 | `data/` | Download instructions only. No dataset files. |

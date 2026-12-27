@@ -4,7 +4,7 @@ One CSV row per stereo pair. Each folder has a `SHA256SUMS` file.
 
 ## `hidden/`: the one-time hidden test (15 Dec 2026)
 
-`<suite>_<version>.csv` for suites `princeton` (scenes 3–4), `m2021` (matched settings) and `cross` (exposure differences), and versions `dec13`, `field14`, `MGSR`. All three versions were scored on the same pairs in the same run. `summary.txt` is the full table. `REGISTRATION.json` holds the code hashes recorded before any hidden file was opened.
+`<suite>_<version>.csv` for suites `princeton` (scenes 3–4), `m2021` (matched settings) and `cross` (exposure differences), and versions `dec13`, `field14` and `field15b` (the final MGSR). All three versions were scored on the same pairs in the same run. `summary.txt` is the full table. `REGISTRATION.json` holds the code hashes recorded before any hidden file was opened.
 
 ```powershell
 python eval/summarize.py princeton results/hidden/princeton_dec13.csv results/hidden/princeton_field14.csv results/hidden/princeton_field15b.csv
